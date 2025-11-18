@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #000;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* QUADRANTES DO PLANO DE FUNDO */
+        .bg-img {
+            position: fixed;
+            width: 50vw;
+            height: 50vh;
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%);
+        }
+        #bg1 { top: 0; left: 0; background-image: url('https://oglobo.globo.com/blogs/ancelmo-gois/post/2022/08/que-dureza-pela-quarta-vez-kid-bengala-o-ator-porno-tenta-se-eleger-a-um-cargo-publico.ghtml'); }
+        #bg2 { top: 0; right: 0; background-image: url('https://pt.quizur.com/trivia/voce-conhece-mesmo-o-clovis-f7u6'); }
+        #bg3 { bottom: 0; left: 0; background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPxXXbdUpqGhk9tfBWhtYH4SvRmL9xehUtITvVzMZuo8sIY-sVjBAg4bv7nSnkewZaZS8TThK0leWYNs3Q4Scbc9vX4Sx-J3_inunRi8Ge&s=10'); }
+        #bg4 { bottom: 0; right: 0; background-image: url('https://oglobo.globo.com/blogs/ancelmo-gois/post/2022/08/que-dureza-pela-quarta-vez-kid-bengala-o-ator-porno-tenta-se-eleger-a-um-cargo-publico.ghtml'); }
+
+        /* EFEITO ESCURO PARA DESTACAR O FORM */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.55);
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(8px);
+            padding: 25px;
+            width: 350px;
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #ddd;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            color: black;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #dcdcdc;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Plano de fundo dividido em 4 imagens -->
+    <div id="bg1" class="bg-img"></div>
+    <div id="bg2" class="bg-img"></div>
+    <div id="bg3" class="bg-img"></div>
+    <div id="bg4" class="bg-img"></div>
+
+    <div class="overlay"></div>
+
+    <div class="container">
+        <h2>Formulário</h2>
+        <input type="text" id="nome" placeholder="Digite seu nome">
+        <input type="number" id="idade" placeholder="Digite sua idade">
+        <button onclick="enviar()">Enviar</button>
+    </div>
+
+    <script>
+        function enviar() {
+            let nome = document.getElementById('nome').value;
+            let idade = document.getElementById('idade').value;
+            alert("Nome: " + nome + "\nIdade: " + idade);
+        }
+    </script>
+</body>
+</html>
